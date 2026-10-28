@@ -1,0 +1,26 @@
+[Unit]
+Description=AI Background Remover (gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=bgremover
+Group=bgremover
+WorkingDirectory=/var/www/background-remover
+EnvironmentFile=/var/www/background-remover/.env
+Environment=PORT=8001
+# rembg defaults to caching the AI model under ~/.u2net, but ProtectHome=true
+# below blocks all access to /home — redirect the cache into the app dir instead.
+Environment=U2NET_HOME=/var/www/background-remover/.u2net
+ExecStart=/var/www/background-remover/venv/bin/gunicorn --config gunicorn.conf.py wsgi:app
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
