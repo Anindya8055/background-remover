@@ -1,5 +1,8 @@
 # AI Background Remover
 
+![Background Remover](docs/cover.jpg)
+
+
 A production-ready Flask + rembg (U²-Net) web app for removing image backgrounds. Upload
 one or many images, preview before/after, and download transparent PNGs (or ZIP for
 batches).
