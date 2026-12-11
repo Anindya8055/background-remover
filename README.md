@@ -7,6 +7,16 @@ A production-ready Flask + rembg (U²-Net) web app for removing image background
 one or many images, preview before/after, and download transparent PNGs (or ZIP for
 batches).
 
+## Screenshots
+
+**Upload one or many images**
+
+![Upload one or many images](docs/screenshots/upload.jpg)
+
+**Background removed**
+
+![Background removed](docs/screenshots/result.jpg)
+
 ## Stack
 
 Python 3.12+, Flask, rembg / onnxruntime, Pillow, vanilla HTML/CSS/ES6 + Bootstrap 5.
